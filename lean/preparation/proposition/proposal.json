@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define\n$$a(n)=\\#\\{S\\subseteq\\{1,\\ldots,n\\}:\\ \\forall x,y\\in S,\\ x\\ne y\\implies x+y\\ne |S|\\}.$$",
+      "id": "literal-subset-count",
+      "lean_fragment": "  let a : ℕ → ℕ := fun n =>\n    ((Finset.Icc 1 n).powerset.filter\n      (fun S => ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ≠ S.card)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ambient set is empty for $n=0$, so $a(0)=1$. The forbidden pair consists of distinct elements. A single element $x$ with $2x=|S|$ is permitted.",
+      "id": "boundary-and-distinctness",
+      "lean_fragment": "    ((Finset.Icc 1 n).powerset.filter\n      (fun S => ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ≠ S.card)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are the natural-number counts of the specified subsets, regarded as rational numbers. The denominator has unit constant coefficient, so the quotient is well defined as a formal power series.",
+      "id": "coefficient-domain-and-unit",
+      "lean_fragment": "    (1 - 2 * PowerSeries.X + PowerSeries.X ^ 2 - 2 * PowerSeries.X ^ 3 +\n      PowerSeries.X ^ 4 : PowerSeries ℚ) * PowerSeries.mk (fun n => (a n : ℚ)) =\n      1 + PowerSeries.X ^ 2 - PowerSeries.X ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the generating-function conjecture of Chai Wah Wu in OEIS A367400:\n$$\\sum_{n\\ge 0}a(n)X^n=\\frac{1+X^2-X^3}{1-2X+X^2-2X^3+X^4}.$$",
+      "id": "rational-generating-function",
+      "lean_fragment": "    (1 - 2 * PowerSeries.X + PowerSeries.X ^ 2 - 2 * PowerSeries.X ^ 3 +\n      PowerSeries.X ^ 4 : PowerSeries ℚ) * PowerSeries.mk (fun n => (a n : ℚ)) =\n      1 + PowerSeries.X ^ 2 - PowerSeries.X ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, in the ring $\\mathbb{Q}[[X]]$ of formal power series, prove\n$$(1-2X+X^2-2X^3+X^4)\\sum_{n\\ge 0}a(n)X^n=1+X^2-X^3.$$",
+      "id": "formal-series-equality",
+      "lean_fragment": "    (1 - 2 * PowerSeries.X + PowerSeries.X ^ 2 - 2 * PowerSeries.X ^ 3 +\n      PowerSeries.X ^ 4 : PowerSeries ℚ) * PowerSeries.mk (fun n => (a n : ℚ)) =\n      1 + PowerSeries.X ^ 2 - PowerSeries.X ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-217ffd5a923b99c13e922dfce5177a87f7ed1965",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target filters the powerset of the finite interval directly and expresses the generating function as a product identity over the rationals. The denominator has constant coefficient one.",
+      "credit": "Gus Wiseman defined OEIS sequence A367400. Chai Wah Wu proposed its generating function on November 21, 2023. Jewoo Suh added a written proof on October 15, 2026. A fixed Trureturing declaration supplies a Lean proof of the same identity.",
+      "motivation": "The count concerns subsets whose cardinality cannot be written as the sum of two distinct selected elements. A rational generating function describes the counts at every nonnegative index.",
+      "statement": "For each nonnegative integer $n$, define\n$$a(n)=\\#\\{S\\subseteq\\{1,\\ldots,n\\}:\\ \\forall x,y\\in S,\\ x\\ne y\\implies x+y\\ne |S|\\}.$$\nProve the generating-function conjecture of Chai Wah Wu in OEIS A367400:\n$$\\sum_{n\\ge 0}a(n)X^n=\\frac{1+X^2-X^3}{1-2X+X^2-2X^3+X^4}.$$\nEquivalently, in the ring $\\mathbb{Q}[[X]]$ of formal power series, prove\n$$(1-2X+X^2-2X^3+X^4)\\sum_{n\\ge 0}a(n)X^n=1+X^2-X^3.$$",
+      "title": "Wu’s generating function for cardinality-sum-avoiding subsets"
+    },
+    "zh": {
+      "contribution": "Lean 目标直接筛选有限整数区间的幂集，并在有理数系数形式幂级数环中把生成函数写成乘积恒等式。分母的常数项为一。",
+      "credit": "Gus Wiseman 定义了 OEIS 数列 A367400。Chai Wah Wu 于二零二三年十一月二十一日提出其生成函数猜想。Jewoo Suh 于二零二六年十月十五日补充书面证明。固定的 Trureturing 声明给出同一恒等式的 Lean 证明。",
+      "motivation": "本题计数自身基数无法写成两个不同所选元素之和的子集。有理生成函数描述所有非负整数下标处的计数。",
+      "statement": "对每个非负整数 $n$，定义\n$$a(n)=\\#\\{S\\subseteq\\{1,\\ldots,n\\}:\\ \\forall x,y\\in S,\\ x\\ne y\\implies x+y\\ne |S|\\}.$$\n证明 Chai Wah Wu 在 OEIS A367400 中提出的生成函数猜想：\n$$\\sum_{n\\ge 0}a(n)X^n=\\frac{1+X^2-X^3}{1-2X+X^2-2X^3+X^4}.$$\n等价地，在有理数系数形式幂级数环 $\\mathbb{Q}[[X]]$ 中证明\n$$(1-2X+X^2-2X^3+X^4)\\sum_{n\\ge 0}a(n)X^n=1+X^2-X^3.$$",
+      "title": "Wu 关于基数避和子集的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224946-4913-WuCardinalitySumAvoidingSubsetGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "The sole subset of the empty interval contributes one at index zero. A selected midpoint may occur as long as every distinct pair meets the condition.",
+    "correspondence": {
+      "conclusion": "The product of the denominator and the formal series of counts is the numerator. All polynomial terms and signs agree with Wu’s formula.",
+      "correspondence": "Multiplication by the denominator clears the quotient. Multiplication by the formal inverse recovers the quotient, with the same count at every degree.",
+      "definitions": "A natural finite interval supplies the ambient set. Its filtered powerset gives a natural count in each degree, and its rational cast is the series coefficient.",
+      "hypotheses": "The pair test is conditional on distinctness. The interval starts at one and the indices start at zero. The denominator has constant coefficient one, making it a unit.",
+      "reviewer": "site-review-Xfh-Sgd4IDEpPOhtga3zxTwFGukOdJuyrVHl-bCxA8w",
+      "scope": "The target covers the whole generating-function conjecture. Wu’s adjacent recurrence is equivalent using the source initial values. Suh’s written proof in the selected entry covers both.",
+      "source_statement": "The OEIS NAME and OFFSET fix the count and its starting index. The second item in Wu’s dated FORMULA block gives the rational generating function."
+    },
+    "dependencies": "The target uses Mathlib finite sets, natural intervals and rational formal power series. The quotient correspondence uses invertibility of its fixed denominator.",
+    "domains": "The index and the elements are natural numbers. The subsets are finite and their counts become coefficients of formal power series over the rationals.",
+    "nonvacuity": "Every index has at least one counted subset. The full interval at index three fails the distinct-pair condition, which requires a genuine filter.",
+    "preparer": "site-publication-217ffd5a923b99c13e922dfce5177a87f7ed1965",
+    "reviewer": "site-review-Xfh-Sgd4IDEpPOhtga3zxTwFGukOdJuyrVHl-bCxA8w",
+    "source_sha256": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397",
+    "target_digest": "60fa85be82db58a8e2fad3ac8dd8a6679f44a63b68742c942881c4599d3fa79a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A367400, NAME and OFFSET for the count and FORMULA for Chai Wah Wu’s generating-function conjecture of November 21, 2023 and Jewoo Suh’s proof of October 15, 2026.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman defined the sequence on November 21, 2023. Chai Wah Wu proposed the recurrence and generating function on that date. Jewoo Suh added a written proof of both conjectures to this OEIS entry on October 15, 2026. The fixed Trureturing declaration gives a formal proof of the generating-function identity.",
+    "revision": "217ffd5a923b99c13e922dfce5177a87f7ed1965",
+    "sha256": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397"
+  },
+  "source_digest": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397",
+  "sources": {
+    "README.md": {
+      "sha256": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.RingTheory.PowerSeries.WellKnown\nimport Mathlib.Tactic\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let a : ℕ → ℕ := fun n =>\n    ((Finset.Icc 1 n).powerset.filter\n      (fun S => ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ≠ S.card)).card\n  exact\n    (1 - 2 * PowerSeries.X + PowerSeries.X ^ 2 - 2 * PowerSeries.X ^ 3 +\n      PowerSeries.X ^ 4 : PowerSeries ℚ) * PowerSeries.mk (fun n => (a n : ℚ)) =\n      1 + PowerSeries.X ^ 2 - PowerSeries.X ^ 3\n",
+    "state": "preparing",
+    "target_digest": "60fa85be82db58a8e2fad3ac8dd8a6679f44a63b68742c942881c4599d3fa79a"
+  },
+  "target_id": "proposition"
+}

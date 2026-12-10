@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The interval at index zero is empty. Its powerset consists of the empty subset, which satisfies the filter because there are no member pairs.",
+      "clause": "literal-subset-count",
+      "conclusion": "The value at each index equals the count in the OEIS definition and supplies the corresponding coefficient after casting to the rationals.",
+      "definitions": "The natural interval contains one through the index. Its powerset lists the subsets, and taking the cardinality after filtering gives the literal count.",
+      "dependencies": "Mathlib provides finite intervals, powersets, filtering and cardinality. Classical decidability permits filtering by the bounded quantified predicate.",
+      "hypotheses": "The membership guards require both elements to be selected. The inequality is imposed when they are distinct and uses the cardinality of their own subset.",
+      "nonvacuity": "The empty subset contributes at every index. At index three the full subset is excluded, since one and two are distinct and sum to three.",
+      "quantifiers": "Each nonnegative integer is an index. The condition quantifies over every pair of members of each subset of the interval at that index.",
+      "scope_and_credit": "Gus Wiseman defines this count in the NAME field of OEIS A367400. The OFFSET starts at zero and the AUTHOR field dates the entry to November 21, 2023.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the subset containing one and two has a midpoint at one. The distinct pair sums to three, so this subset of cardinality two is counted.",
+      "clause": "boundary-and-distinctness",
+      "conclusion": "The same filtered powerset expression gives one counted subset at index zero and allows a midpoint when all distinct pairs satisfy the filter.",
+      "definitions": "A midpoint here is an element whose double equals the cardinality of the selected subset. In the empty interval the only subset is empty.",
+      "dependencies": "The zero value and midpoint behavior follow from the finite interval and the two member guards together with the distinctness premise.",
+      "hypotheses": "The distinctness guard leaves a repeated element outside the forbidden test. Any pair of distinct selected elements must still satisfy the stated inequality.",
+      "nonvacuity": "The empty subset witnesses the count at zero and the two-element subset containing one and two witnesses the permitted midpoint case.",
+      "quantifiers": "The universal pair test applies to every subset at every index, with separate membership guards and the distinctness guard inside the test.",
+      "scope_and_credit": "The NAME field restricts the forbidden pair to distinct elements, and the OEIS EXAMPLE field explicitly includes the empty subset at index zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at degree zero is the rational number one in the count series, and both displayed polynomials also have constant coefficient one.",
+      "clause": "coefficient-domain-and-unit",
+      "conclusion": "Multiplication by the denominator is invertible on formal power series, so the product equation specifies the same series as the quotient.",
+      "definitions": "PowerSeries.mk places each rational cast of the natural count at its own degree. The left factor is the denominator viewed in the same ring.",
+      "dependencies": "The equivalence uses the unit criterion for formal power series. The Lean proposition uses multiplication and the rational series constructor directly.",
+      "hypotheses": "The displayed denominator has constant coefficient one. Its invertibility follows in the rational formal power series ring without a convergence hypothesis.",
+      "nonvacuity": "The empty-subset count supplies an actual coefficient at degree zero. The fixed denominator has a formal inverse because its constant coefficient is one.",
+      "quantifiers": "The construction places one rational coefficient at each natural index and uses a single denominator for the whole formal power series.",
+      "scope_and_credit": "This paragraph explains the formal interpretation of the denominator in Wu’s original quotient and of the counts defined by Wiseman.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant numerator and denominator coefficients are both one, so the quotient gives the literal degree-zero count of one.",
+      "clause": "rational-generating-function",
+      "conclusion": "Multiplying Wu’s quotient equation by its denominator gives the Lean equality. Multiplying the Lean equality by the formal inverse recovers the quotient.",
+      "definitions": "Reading Wu’s polynomials in ascending order gives the same constant, square and negative cube numerator terms and the same five denominator terms.",
+      "dependencies": "The correspondence uses formal inversion in the rational coefficient ring and the direct coefficient constructor. The neighboring recurrence serves as an equivalent description with its initial counts.",
+      "hypotheses": "The series is formed from the original finite-subset count, and the denominator is invertible because its degree-zero coefficient is one.",
+      "nonvacuity": "The equality determines all degrees of the series, whose coefficients are specified by a finite count at every natural index.",
+      "quantifiers": "The generating function has coefficients at every natural index beginning with zero, and the quotient equality concerns the complete series.",
+      "scope_and_credit": "Chai Wah Wu proposed this generating function in the second item of his November 21, 2023 FORMULA block. Jewoo Suh proved it in the October 15, 2026 update.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at degree zero of the product is the product of two ones, agreeing with the constant coefficient on the right.",
+      "clause": "formal-series-equality",
+      "conclusion": "The product equals the polynomial with constant coefficient one, square coefficient one and cube coefficient negative one.",
+      "definitions": "The five-term denominator multiplies the rational series made from the literal finite-subset count. PowerSeries.X is the formal indeterminate.",
+      "dependencies": "The Lean target uses Mathlib finite sets, natural intervals and power series over the rationals. Its premises contain no recurrence, counting identity or bijection.",
+      "hypotheses": "The equality is unconditional. The unit constant term is a checked property of the left factor that justifies the equivalent quotient statement.",
+      "nonvacuity": "Every degree above three has zero product coefficient, an equality that constrains the actual subset counts at arbitrarily large degrees.",
+      "quantifiers": "The equality of rational formal power series asserts coefficient equality at every nonnegative degree, including the constant coefficient.",
+      "scope_and_credit": "The proposition is the affirmative form of Wu’s full generating-function claim. The fixed Trureturing declaration proves exactly this product identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a41293f9d7128b210e7627ecdccf34c9708591dc4c546a12cf448754f0d802a",
+  "repository": "lean4human/L4H-20261210-224946-4913-WuCardinalitySumAvoidingSubsetGeneratingFunction",
+  "reviewer_operation": "site-review-Xfh-Sgd4IDEpPOhtga3zxTwFGukOdJuyrVHl-bCxA8w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The selected OEIS snapshot supplies Wiseman’s literal count in NAME and its starting index in OFFSET. Its dated FORMULA block attributes the complete quotient identity to Wu. The frozen manuscript keeps the distinct-pair condition, includes the empty subset at degree zero and states both formal presentations. The Lean target puts the rational cast of each actual count at its natural index and multiplies the series by the source denominator. The denominator has constant coefficient one, so the product equality and the original quotient imply one another as formal power series. Suh’s later proof in the same snapshot covers both Wu formulas. The fixed Trureturing theorem proves the full product equality.",
+  "source_digest": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397",
+  "target_id": "proposition"
+}
