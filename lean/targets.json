@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For each nonnegative integer $n$, define\n$$a(n)=\\#\\{S\\subseteq\\{1,\\ldots,n\\}:\\ \\forall x,y\\in S,\\ x\\ne y\\implies x+y\\ne |S|\\}.$$\nProve the generating-function conjecture of Chai Wah Wu in OEIS A367400:\n$$\\sum_{n\\ge 0}a(n)X^n=\\frac{1+X^2-X^3}{1-2X+X^2-2X^3+X^4}.$$\nEquivalently, in the ring $\\mathbb{Q}[[X]]$ of formal power series, prove\n$$(1-2X+X^2-2X^3+X^4)\\sum_{n\\ge 0}a(n)X^n=1+X^2-X^3.$$",
@@ -28,11 +28,11 @@
         "authors": [
           "Chai Wah Wu"
         ],
-        "locator": "OEIS A367400, NAME and OFFSET for the counting definition, FORMULA, second conjecture in the block credited to Chai Wah Wu, November 21, 2023.",
+        "locator": "OEIS A367400, NAME and OFFSET for the count and FORMULA for Chai Wah Wu’s generating-function conjecture of November 21, 2023 and Jewoo Suh’s proof of October 15, 2026.",
         "path": "README.md",
-        "prior_credit": "Gus Wiseman defined the sequence on November 21, 2023. Chai Wah Wu proposed the recurrence and generating function on the same date. Jewoo Suh supplied a counting identity and a proof of both conjectures in the OEIS entry on October 15, 2026. Trureturing contains a formal proof of the generating-function identity at the fixed declaration D5.S3.Combinatorics.CardinalitySumAvoidingSubsets.result.",
-        "revision": "225e6de92c4d84a393bdcd4d451a1cbc87c09ff5",
-        "sha256": "591f17e8a21d3fcb48fab49bf4fc31bd4e421781d4f04b106bb52ccf2f7ac6f8"
+        "prior_credit": "Gus Wiseman defined the sequence on November 21, 2023. Chai Wah Wu proposed the recurrence and generating function on that date. Jewoo Suh added a written proof of both conjectures to this OEIS entry on October 15, 2026. The fixed Trureturing declaration gives a formal proof of the generating-function identity.",
+        "revision": "217ffd5a923b99c13e922dfce5177a87f7ed1965",
+        "sha256": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397"
       },
       "state": "preparing",
       "target_digest": "60fa85be82db58a8e2fad3ac8dd8a6679f44a63b68742c942881c4599d3fa79a"
