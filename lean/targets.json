@@ -24,6 +24,30 @@
           "value": "该有理生成函数精确刻画自身基数不能表示为两个不同所选元素之和的子集数目，确定数列的全部系数，并导出有限阶递推关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The sole subset of the empty interval contributes one at index zero. A selected midpoint may occur as long as every distinct pair meets the condition.",
+        "correspondence": {
+          "conclusion": "The product of the denominator and the formal series of counts is the numerator. All polynomial terms and signs agree with Wu’s formula.",
+          "correspondence": "Multiplication by the denominator clears the quotient. Multiplication by the formal inverse recovers the quotient, with the same count at every degree.",
+          "definitions": "A natural finite interval supplies the ambient set. Its filtered powerset gives a natural count in each degree, and its rational cast is the series coefficient.",
+          "hypotheses": "The pair test is conditional on distinctness. The interval starts at one and the indices start at zero. The denominator has constant coefficient one, making it a unit.",
+          "reviewer": "site-review-Xfh-Sgd4IDEpPOhtga3zxTwFGukOdJuyrVHl-bCxA8w",
+          "scope": "The target covers the whole generating-function conjecture. Wu’s adjacent recurrence is equivalent using the source initial values. Suh’s written proof in the selected entry covers both.",
+          "source_statement": "The OEIS NAME and OFFSET fix the count and its starting index. The second item in Wu’s dated FORMULA block gives the rational generating function."
+        },
+        "dependencies": "The target uses Mathlib finite sets, natural intervals and rational formal power series. The quotient correspondence uses invertibility of its fixed denominator.",
+        "domains": "The index and the elements are natural numbers. The subsets are finite and their counts become coefficients of formal power series over the rationals.",
+        "evidence": {
+          "audit_sha256": "ee5060272c97b1804b964b6294b2ba4aefd4a18f935736095d391c460971c9f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a41293f9d7128b210e7627ecdccf34c9708591dc4c546a12cf448754f0d802a"
+        },
+        "nonvacuity": "Every index has at least one counted subset. The full interval at index three fails the distinct-pair condition, which requires a genuine filter.",
+        "preparer": "site-publication-217ffd5a923b99c13e922dfce5177a87f7ed1965",
+        "reviewer": "site-review-Xfh-Sgd4IDEpPOhtga3zxTwFGukOdJuyrVHl-bCxA8w",
+        "source_sha256": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397",
+        "target_digest": "60fa85be82db58a8e2fad3ac8dd8a6679f44a63b68742c942881c4599d3fa79a"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "217ffd5a923b99c13e922dfce5177a87f7ed1965",
         "sha256": "e1b802109bed89d337355787d7400b5b30a067537730021ad6da258df0465397"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60fa85be82db58a8e2fad3ac8dd8a6679f44a63b68742c942881c4599d3fa79a"
     }
   }
